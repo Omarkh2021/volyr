@@ -1,0 +1,22 @@
+import os
+from git import Repo
+
+TOKEN = os.getenv("GITHUB_TOKEN")
+REPO_URL = f"https://{TOKEN}@github.com/<owner>/<repo>.git"
+LOCAL_PATH = "./repo"
+BRANCH_NAME = "feature/vylor-update"
+
+# Clone repo
+repo = Repo.clone_from(REPO_URL, LOCAL_PATH)
+
+# Create and checkout new branch
+repo.git.checkout('-b', BRANCH_NAME)
+
+# Make a file change
+with open(f"{LOCAL_PATH}/README.md", "a") as f:
+    f.write("\nUpdate by Vylor\n")
+
+# Commit and push
+repo.git.add(A=True)
+repo.index.commit("Vylor automated update")
+repo.remote(name="origin").push(BRANCH_NAME)
